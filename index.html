@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Key generator for Call of Duty, Call of Duty: United Offensive, Call of Duty 2, Call of Duty 4: Modern Warfare and Call of Duty: World at War.">
+  <title>CoD 1.1 Keygen</title>
+  <link id="favicon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACHUlEQVR42s2XoZLCMBCGKxAVGAwKhUOjsHgkuq6vgEWhTzHDI5w4wxOgzhDNKyDvEXLzpfczuR40pO2QEzttk6b7Zf/NJs0Gg4FNaVmXwZPJJC3Aer1OB4Dzj/c3O5/P0wAcDqW9Xi+2KIq0AEkisN1u7dfl0wHMZjO7WCxeC4BzImCMcQBdkjEaIM/zG4AigA2Hw9cAHI/HPxHAlsvlawDk3Afgvm0yRgEQZgD8CKC/8mA8HrcHoKigqRzcM/pldQAiQNv5fHZGn8adTidn3NfrRlavbpvNxr0sGGMU7sMvq0vAWL3rG98gb3a7nV2tVmEJSCbWNbbf791s/Fnfi4AABKoJ4JgZE51HteJuDgDBIGnLMxL5MuiefgoTjnnGObPFsaThGp2EDNRggXCVs0oec4MBsCzL2/uqkKEtu3EVTKdTB4FzmWA0YyDqjuWcotV5GbK0cMgHpTUh9qEIuxwLuNc6oASTSXsZEiCNAGOqYjQAoUdvH4CIaI2rrTcAQqoixTqXI3/9SwbeU1tvADp6KekoVP7sZSSi+mP2hiBA5bz6OPd+olHZVIIx+ilctD2bB1lo7xcAEVBtwPloNHLvcFWOIA3LkpwgKTsDsPQUembL86OZ0V4laRUtnp/ZHbOQ/tIV500lFaPf/EhBUj4jQyOAEiv2tKPawPjWABw+mnaxkAFNPoTOilnTf1+bE079G502o3//d9yHfQOE6OzIsfOnsAAAAABJRU5ErkJggg==">
+
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --muted: color-mix(in srgb, CanvasText 65%, Canvas);
+      --line: color-mix(in srgb, CanvasText 20%, Canvas);
+      --soft: color-mix(in srgb, CanvasText 10%, Canvas);
+      --radius: 6px;
+      --space: 24px; /* one vertical rhythm for the whole page */
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"]  { color-scheme: dark; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      /* One column as wide as the key fields, so the footer text wraps to it. */
+      grid-template-columns: minmax(0, min-content);
+      justify-content: center;
+      place-items: center;
+      align-content: center;
+      gap: var(--space);
+      padding: 64px 16px;
+      background: Canvas;
+      color: CanvasText;
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space);
+      max-width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 32x32 icon from the game's .exe, shown at its native size so it stays sharp. */
+    .game-icon {
+      display: block;
+      width: 32px;
+      height: 32px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    form {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space);
+      max-width: 100%;
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    /* The 5 key fields set the form's width. The selects and buttons take
+       no width of their own (width: 0) and stretch to it (min-width: 100%),
+       so a long game name never makes the form wider than the key. */
+    .selects,
+    .actions {
+      width: 0;
+      min-width: 100%;
+    }
+
+    .selects {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    select,
+    input,
+    button {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    select {
+      width: 100%;
+      height: 40px;
+      padding: 0 8px;
+      background: Canvas;
+    }
+
+    .key {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .key input {
+      flex: 0 1 64px;
+      width: 64px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0;
+      text-align: center;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: text;
+    }
+
+    .key input::placeholder {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    .key span {
+      color: var(--muted);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .actions button {
+      height: 44px;
+      padding: 0 12px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .actions .primary {
+      background: CanvasText;
+      color: Canvas;
+      border-color: CanvasText;
+      font-weight: 500;
+    }
+
+    .actions button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .status {
+      /* Sits inside the gap below the buttons, so it never moves anything. */
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      line-height: var(--space);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Theme switcher: real radio buttons styled as a segmented control */
+    .theme {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .theme label {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .theme input:checked + label {
+      background: var(--soft);
+      color: CanvasText;
+    }
+
+    .theme input:focus-visible + label {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .legal {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover {
+      color: CanvasText;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img id="icon" class="game-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACHUlEQVR42s2XoZLCMBCGKxAVGAwKhUOjsHgkuq6vgEWhTzHDI5w4wxOgzhDNKyDvEXLzpfczuR40pO2QEzttk6b7Zf/NJs0Gg4FNaVmXwZPJJC3Aer1OB4Dzj/c3O5/P0wAcDqW9Xi+2KIq0AEkisN1u7dfl0wHMZjO7WCxeC4BzImCMcQBdkjEaIM/zG4AigA2Hw9cAHI/HPxHAlsvlawDk3Afgvm0yRgEQZgD8CKC/8mA8HrcHoKigqRzcM/pldQAiQNv5fHZGn8adTidn3NfrRlavbpvNxr0sGGMU7sMvq0vAWL3rG98gb3a7nV2tVmEJSCbWNbbf791s/Fnfi4AABKoJ4JgZE51HteJuDgDBIGnLMxL5MuiefgoTjnnGObPFsaThGp2EDNRggXCVs0oec4MBsCzL2/uqkKEtu3EVTKdTB4FzmWA0YyDqjuWcotV5GbK0cMgHpTUh9qEIuxwLuNc6oASTSXsZEiCNAGOqYjQAoUdvH4CIaI2rrTcAQqoixTqXI3/9SwbeU1tvADp6KekoVP7sZSSi+mP2hiBA5bz6OPd+olHZVIIx+ilctD2bB1lo7xcAEVBtwPloNHLvcFWOIA3LkpwgKTsDsPQUembL86OZ0V4laRUtnp/ZHbOQ/tIV500lFaPf/EhBUj4jQyOAEiv2tKPawPjWABw+mnaxkAFNPoTOilnTf1+bE079G502o3//d9yHfQOE6OzIsfOnsAAAAABJRU5ErkJggg==" width="32" height="32" alt="">
+      <h1 id="title">CoD 1.1 Keygen</h1>
+    </header>
+
+    <form id="keygen" autocomplete="off" novalidate>
+      <div class="selects">
+        <div class="field">
+          <label for="game">Game</label>
+          <select id="game" name="game">
+            <option value="IW1" selected>Call of Duty</option>
+            <option value="IW1E">Call of Duty: United Offensive</option>
+            <option value="IW2">Call of Duty 2</option>
+            <option value="IW3">Call of Duty 4: Modern Warfare</option>
+            <option value="T4">Call of Duty: World at War</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="version">Version</label>
+          <!-- Filled by the script with the versions of the selected game. -->
+          <select id="version" name="version">
+            <option value="1.1" selected>1.1</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend class="visually-hidden">Key</legend>
+        <div class="key">
+          <input type="text" name="block1" aria-label="Block 1 of 5" readonly placeholder="····">
+          <span aria-hidden="true">–</span>
+          <input type="text" name="block2" aria-label="Block 2 of 5" readonly placeholder="····">
+          <span aria-hidden="true">–</span>
+          <input type="text" name="block3" aria-label="Block 3 of 5" readonly placeholder="····">
+          <span aria-hidden="true">–</span>
+          <input type="text" name="block4" aria-label="Block 4 of 5" readonly placeholder="····">
+          <span aria-hidden="true">–</span>
+          <input type="text" name="block5" aria-label="Block 5 of 5" readonly placeholder="····">
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary">Generate</button>
+        <button type="button" id="copy" disabled>Copy</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <fieldset class="theme">
+      <legend class="visually-hidden">Theme</legend>
+      <input type="radio" name="theme" id="theme-auto" value="auto" class="visually-hidden" checked>
+      <label for="theme-auto">Auto</label>
+      <input type="radio" name="theme" id="theme-light" value="light" class="visually-hidden">
+      <label for="theme-light">Light</label>
+      <input type="radio" name="theme" id="theme-dark" value="dark" class="visually-hidden">
+      <label for="theme-dark">Dark</label>
+    </fieldset>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/SoyRA/CoD-Keygen">Source Code</a>
+    <p class="legal">Unofficial, community-made tool. Not affiliated with, endorsed by, or associated with Activision, Infinity Ward, Gray Matter Interactive or Treyarch. Call of Duty is a trademark of Activision Publishing, Inc.</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /*
+       * Supported games. Keys are 16 characters from a 16-symbol alphabet plus a
+       * 4-digit checksum (the CRC-16 of those 16 characters in uppercase hex):
+       *
+       *   XXXX-XXXX-XXXX-XXXX-CCCC
+       *
+       * All of them use the same CRC but different alphabets, so a key made
+       * for one game is rejected by another game's installer (or, for WaW, by
+       * the game itself). Within a game the rules are the same for every
+       * version, so the version only changes the title.
+       *
+       * `icon` is the 32x32 icon from the game's executables, as a PNG data URI:
+       *   IW1:  CoDMP.exe 1.1-1.5 and CoDSP.exe (silver star)
+       *   IW1E: CoDUOMP.exe 1.41/1.51 and CoDUOSP.exe (gold star)
+       *   IW2:  CoD2MP_s.exe and CoD2SP_s.exe 1.0-1.3 (star with a "2")
+       *   IW3:  iw3mp.exe and iw3sp.exe 1.0-1.7 (green star with a "4")
+       *   T4:   CoDWaWmp.exe and CoDWaW.exe 1.0-1.7 (silver star)
+       */
+      var GAMES = {
+        IW1: {
+          name: 'CoD',
+          alphabet: '2348DEGHKPSTUWXY',   // validatekey.dll / coddll_patch13.dll
+          versions: ['1.1', '1.2', '1.3', '1.4', '1.5'],
+          icon: document.getElementById('icon').getAttribute('src'), // the <img> starts with it, so it is not repeated here
+          // The 1.3 and 1.4 patch installers format the checksum with "%x" (no
+          // leading zeros), so they reject keys whose CRC is below 0x1000.
+          minCrc: 0x1000
+        },
+        IW1E: {
+          name: 'CoD: UO',
+          alphabet: '347BDGHJKNRTUWXZ',   // coduo.dll (UO installer)
+          versions: ['1.41', '1.51'],
+          icon: 'data:image/png;base64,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',
+          minCrc: 0
+        },
+        IW2: {
+          name: 'CoD 2',
+          alphabet: '3567AEGHJLPQUWXZ',   // CD key check in the installer's InstallScript
+          versions: ['1.0', '1.01', '1.2', '1.3'],
+          icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACnklEQVR42s2XvUscQRiHD7QJaBASRaOnBAx+RG0MCsFDiYEIYiwUhIiFjVEEIWJhrNTKBCSliqCpjJD2OjsRRIxNFAv/glRBJP3IM/A75ta7vd1VblO87O7szvyeeb92N1FaWmLitMR9JifrnsQLMD7WEx8A4umf86b7VWM8AN+3hs3fPwdmarI/XoBYPPBlddzcXO1bgLbWpEm9bi4uAOJ44OJszwLcJxlDA5SXPcoAyAMY40UBOEiv3/EA9q6/ozgAEncBOI+ajIko7nc9QPyVB9VVFdEBaCrEVAK5jPsyLwAe0JhM804Ot61x7u0bCW93W/48Yh8WzO/TCbvw+a/VLPOGgLl61jXWIG++rU2akfddhUNAMlHX2O7mJyvi7jqXBwQgUG0AYXaMd/L1ipw5AASTFFuuCZEbBp1zn8aEMNeIs1uEFRqOoZOQiZosEI4SA0De4RzAuemBzPPqkJVPH0evgheNNRYCcZlgtGMgvMLY84ZKu8bQYJ9ZWvxoraO9KXwZUloIshvFGhe7ULhdwgC/6X1pGuqfmcvztPl3fZZlX9cWwvcBJZhMsZcRAkIjQNy+v7eeET0++pEFA1xkAFxPvF0APKIa14tJYoCoiWlsduZDcABcqiZFnUvIrX+FgecYI3dSPZ02/hy9AORDYAB9einpaFTu7mUkou4D0dJUm7XO1sZKBkBQgQAQZ+cszrkSDVE6m1owxn2qgjH37eiKKySBAHCbAPCAeoMSjWc4KkcIDQDkxMLc0B1xktH73eALQOnJ9eyW63zvfcaBkLf4Z6Dk/MQLArAzxRVxv5aKcf9kZ9TMTr21CVhIvCCAEivs1w5hQdTbhEJVAcR+bzE/o9HkEw8MQAyjfOEInlLLZ6E74X/7d/wQdgv9algSkjH6cgAAAABJRU5ErkJggg==',
+          // The installer formats with "%4x" and pads with '0', so any CRC works.
+          minCrc: 0
+        },
+        IW3: {
+          name: 'CoD 4: MW',
+          // Only iw3mp.exe checks the key, and it never checks the alphabet (the
+          // installer does not ask for a key). These are the 16 symbols of retail keys.
+          alphabet: '248DEGJLMPQSTUWY',
+          versions: ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7'],
+          icon: 'data:image/png;base64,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',
+          minCrc: 0
+        },
+        T4: {
+          name: 'CoD: WaW',
+          alphabet: '12578CDEHLMPTUWX',   // CoDWaWmp.exe checks it (the installer does not ask for a key)
+          // 1.1 is the patch released as "1.0.1017".
+          versions: ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7'],
+          icon: 'data:image/png;base64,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',
+          minCrc: 0
+        }
+      };
+
+      var form = document.getElementById('keygen');
+      var title = document.getElementById('title');
+      var icon = document.getElementById('icon');
+      var favicon = document.getElementById('favicon');
+      var game = document.getElementById('game');
+      var version = document.getElementById('version');
+      var copyBtn = document.getElementById('copy');
+      var status = document.getElementById('status');
+      var blocks = Array.prototype.slice.call(form.querySelectorAll('.key input'));
+      var copyTimer;
+      var keyGame = null; // game the key on screen was generated for
+
+      // CRC-16/ARC (reflected polynomial 0xA001, written as 0x14002 because the
+      // game XORs before shifting right), initial value 0.
+      function crc16(text) {
+        var crc = 0;
+        for (var i = 0; i < text.length; i++) {
+          crc ^= text.charCodeAt(i);
+          for (var bit = 0; bit < 8; bit++) {
+            if (crc & 1) crc ^= 0x14002;
+            crc >>>= 1;
+          }
+        }
+        return crc;
+      }
+
+      // Returns the key as 5 blocks of 4 characters.
+      function generateKey(gameId) {
+        var g = GAMES[gameId];
+        var bytes = new Uint8Array(16);
+        var body, crc, i;
+        do {
+          crypto.getRandomValues(bytes);
+          body = '';
+          // 16 symbols, so the low 4 bits of a random byte pick one without bias.
+          for (i = 0; i < 16; i++) body += g.alphabet[bytes[i] & 15];
+          crc = crc16(body);
+        } while (crc < g.minCrc);
+        var key = body + crc.toString(16).toUpperCase().padStart(4, '0');
+        return key.match(/.{4}/g);
+      }
+
+      var statusTimer;
+
+      // Show a short message; it clears itself after a few seconds.
+      function setStatus(message) {
+        status.textContent = message;
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(function () { status.textContent = ''; }, 4000);
+      }
+
+      function keyString() {
+        return blocks.map(function (b) { return b.value; }).join('-');
+      }
+
+      function isComplete() {
+        return blocks.every(function (b) { return b.value.length === 4; });
+      }
+
+      function updateCopy() {
+        copyBtn.disabled = !isComplete();
+        copyBtn.textContent = 'Copy';
+      }
+
+      function hasOption(select, value) {
+        return Array.prototype.some.call(select.options, function (o) {
+          return o.value === value && !o.disabled;
+        });
+      }
+
+      // Fill the version list with the versions of the selected game.
+      // Keeps the current version if the game has it, otherwise picks the first.
+      function fillVersions() {
+        var versions = GAMES[game.value].versions;
+        var current = version.value;
+        version.textContent = '';
+        versions.forEach(function (v) {
+          var o = document.createElement('option');
+          o.value = v;
+          o.textContent = v;
+          version.appendChild(o);
+        });
+        version.value = versions.indexOf(current) !== -1 ? current : versions[0];
+      }
+
+      // Read ?game=IW1E&version=1.51 from the URL so shared links are pre-selected.
+      function readUrl() {
+        var params = new URLSearchParams(location.search);
+        var g = (params.get('game') || '').toUpperCase();
+        var v = (params.get('version') || '').toLowerCase();
+        if (hasOption(game, g) && GAMES[g]) game.value = g;
+        fillVersions();
+        if (hasOption(version, v)) version.value = v;
+      }
+
+      // Keep the URL in sync without adding history entries. Some contexts
+      // (sandboxed iframes, about:srcdoc) refuse the change; the page still works.
+      function writeUrl() {
+        try {
+          var url = new URL(location.href);
+          url.searchParams.set('game', game.value);
+          url.searchParams.set('version', version.value);
+          history.replaceState(null, '', url);
+        } catch (e) {}
+      }
+
+      function clearKey() {
+        blocks.forEach(function (b) { b.value = ''; });
+        keyGame = null;
+        updateCopy();
+      }
+
+      function onGameChange() {
+        fillVersions();
+        onVersionChange();
+        // Each game uses its own alphabet, so keys are not shared between games.
+        if (keyGame && keyGame !== game.value) {
+          var from = GAMES[keyGame].name;
+          clearKey();
+          setStatus('Key cleared: ' + from + ' keys do not work in ' + GAMES[game.value].name + '.');
+        }
+      }
+
+      // Every version of a game takes the same keys, so the key stays.
+      function onVersionChange() {
+        updateTitle();
+        writeUrl();
+      }
+
+      // Title and icon (page and browser tab) follow the selected game.
+      function updateTitle() {
+        var g = GAMES[game.value];
+        var text = g.name + ' ' + version.value + ' Keygen';
+        title.textContent = text;
+        document.title = text;
+        icon.src = g.icon;
+        favicon.href = g.icon;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var parts = generateKey(game.value);
+        blocks.forEach(function (b, i) { b.value = parts[i]; });
+        keyGame = game.value;
+        updateCopy();
+        setStatus('New key generated.');
+      });
+
+      document.getElementById('clear').addEventListener('click', function () {
+        clearKey();
+        setStatus('Key cleared.');
+      });
+
+      game.addEventListener('change', onGameChange);
+      version.addEventListener('change', onVersionChange);
+
+      copyBtn.addEventListener('click', function () {
+        if (!isComplete()) return;
+        var done = function () {
+          copyBtn.textContent = 'Copied';
+          setStatus('Key copied to clipboard.');
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(keyString()).then(done, function () {
+            setStatus('Could not copy the key.');
+          });
+        } else {
+          setStatus('Could not copy the key.');
+        }
+      });
+
+      // Theme switcher
+      var root = document.documentElement;
+      var saved = root.dataset.theme || 'auto';
+      var radio = document.getElementById('theme-' + saved);
+      if (radio) radio.checked = true;
+
+      document.querySelectorAll('input[name="theme"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (r.value === 'auto') {
+            delete root.dataset.theme;
+          } else {
+            root.dataset.theme = r.value;
+          }
+          try { localStorage.setItem('theme', r.value); } catch (e) {}
+        });
+      });
+
+      readUrl();
+      updateTitle();
+      updateCopy();
+    })();
+  </script>
+</body>
+</html>
